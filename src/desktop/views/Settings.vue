@@ -213,14 +213,15 @@ const handleNFCScanning = async (message: string) => {
   }
 }
 const { isSupported: webNfcSupported, startScan } = useNFC(handleNFCScanning)
-watch(() => appStore.NFCData, (val) => { if (val) handleNFCScanning(val) })
+
 
 const handleStartNfc = () => {
   if (webNfcSupported) {
+    toast.info('请将 UsagiCard 贴近设备 NFC 识别区域...')
     startScan()
     return
   }
-  toast.info('请将 UsagiCard 贴近设备 NFC 识别区域...')
+  toast.error("NFC功能暂时不可用")
 }
 
 // ==========================================

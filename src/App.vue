@@ -3,8 +3,6 @@ import { Toaster } from '@/components/shadcn/ui/sonner'
 import 'vue-sonner/style.css'
 import { onMounted } from 'vue';
 import { toast } from 'vue-sonner';
-import { NFC } from '@day_time/capacitor-nfc-day';
-import { useAppStore } from './store/appStore';
 import { useScores } from './store/datasources/scores';
 import { useSongStore } from './store/datasources/song';
 import { useChartData } from './store/chartStats.ts';
@@ -15,7 +13,6 @@ onMounted(async () => {
 })
 const ScoreStore = useScores()
 const SongStore = useSongStore()
-const appStore = useAppStore()
 const ChartStore = useChartData()
 const checkUpdate = async () => {
   if (SongStore.checkSongUpdate()) {
@@ -30,13 +27,6 @@ const checkUpdate = async () => {
     ChartStore.updateData();
   }
 }
-
-NFC.onRead((data) => {
-  console.log("NFC Data", data.string());
-  toast.success("正在读取NFC数据", { position: "top-center" })
-  const result = data.string();
-  appStore.NFCData = result.messages[0].records[0].payload
-})
 </script>
 
 <template>

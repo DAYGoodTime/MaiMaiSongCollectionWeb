@@ -13,7 +13,6 @@ export const useAppStore = defineStore("app", () => {
   const TagComboboxOpen = ref(false);
   const showGlobalSideBarTrigger = ref(true)
   const showCustomSideBarTrigger = ref(true)
-  const NFCData = ref("")
   const showFitLevel = useLocalStorage("show_fit_level", false)
   const OrderBadges = ref<OrderBadge[]>([
     { label: "达成率", value: "achievement", status_index: 2, isSupport: () => true },
@@ -38,7 +37,6 @@ export const useAppStore = defineStore("app", () => {
     TagComboboxOpen,
     showGlobalSideBarTrigger,
     showCustomSideBarTrigger,
-    NFCData,
     showFitLevel,
     setShowFitLevel,
     toggleShowFitLevel,

@@ -14,11 +14,6 @@
     "build:release": "vite build && pwsh -Command \"Copy-Item .env dist\\.env; $v=(Get-Content package.json | ConvertFrom-Json).version; $out=\\\"$((Get-Location).Path)\\\\dist-$v.zip\\\"; if (Test-Path $out) { Remove-Item $out }; Push-Location dist; Compress-Archive -Path * -DestinationPath $out; Pop-Location; Write-Host \\\"dist-$v.zip created\\\"\""
   },
   "dependencies": {
-    "@capacitor/android": "^7.4.2",
-    "@capacitor/clipboard": "^7.0.2",
-    "@capacitor/core": "^7.4.2",
-    "@capacitor/filesystem": "^8.1.0",
-    "@day_time/capacitor-nfc-day": "^0.0.10",
     "@lucide/vue": "^1.27.0",
     "@material/web": "^2.3.0",
     "@tanstack/vue-virtual": "^3.13.12",
@@ -39,8 +34,6 @@
     "wanakana": "^5.3.1"
   },
   "devDependencies": {
-    "@capacitor/assets": "^3.0.5",
-    "@capacitor/cli": "^7.4.2",
     "@types/node": "^24.0.10",
     "@vitejs/plugin-legacy": "^7.2.1",
     "@vitejs/plugin-vue": "^6.0.0",

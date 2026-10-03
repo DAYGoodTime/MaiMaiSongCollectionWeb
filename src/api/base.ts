@@ -81,6 +81,3 @@ export function createApiClient(config: ApiClientConfig) {
     };
 }
 export type ApiClient = ReturnType<typeof createApiClient>;
-export function isWebEnv() {
-    return Capacitor.getPlatform() === "web";
-}
