@@ -8,7 +8,6 @@
 
 ### 平台
 
-现在工具有两个平台：Web和Android，其中Android使用capacitorjs进行转译。
 
 ### 搜索
 

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { reactive, watch } from 'vue'
+import { reactive } from 'vue'
 import DesktopAppShell from '@/desktop/components/DesktopAppShell.vue'
 import {
   VersionFooter,
@@ -118,7 +118,9 @@ const openAuthDialog = (source: AvailableDataSourceType) => {
       break
     case 'usagi':
       authDialogState.title = '🔑 UsagiCard 兔卡认证'
-      authDialogState.subtitle = '请输入您的 UsagiCard 卡片 UUID，或使用设备 NFC 贴卡自动读取。'
+      authDialogState.subtitle = webNfcSupported
+        ? '请输入您的 UsagiCard 卡片 UUID，或使用浏览器 Web NFC 贴卡读取。'
+        : '当前浏览器不支持 Web NFC，请手动输入您的 UsagiCard 卡片 UUID。'
       authDialogState.credentialLabel = '卡片 UUID'
       authDialogState.credentialPlaceholder = 'xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx'
       authDialogState.initialCredential = OAuthStore.DataSourceCredentials.usagi || ''
@@ -221,7 +223,7 @@ const handleStartNfc = () => {
     startScan()
     return
   }
-  toast.error("NFC功能暂时不可用")
+  toast.error('当前浏览器不支持 Web NFC，请手动输入卡片 UUID')
 }
 
 // ==========================================
@@ -677,6 +679,7 @@ const handleDeleteCloud = () => {
       :initial-credential="authDialogState.initialCredential"
       :is-updating="updatingState[authDialogState.sourceKey as AvailableDataSourceType]"
       :error-info="authDialogState.errorInfo"
+      :show-nfc="webNfcSupported"
       :show-o-auth="authDialogState.sourceKey === 'lxns' && authDialogState.mode === 'token'" @submit="handleAuthSubmit"
       @clear-credential="handleClearAuthCredential" @start-o-auth="handleStartOAuth" @start-nfc="handleStartNfc" />
 

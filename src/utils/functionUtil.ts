@@ -1,5 +1,4 @@
 import type { AnyScore, Score } from "@/types/datasource";
-import { Clipboard } from "@capacitor/clipboard"
 import { useRoute, useRouter, type RouteLocationRaw } from "vue-router";
 import { toast } from "vue-sonner";
 import versionList from '@/assets/data/versions.json' with { type: 'json' };
@@ -68,12 +67,12 @@ export async function exportFile(content: any, fileName: string, type: string = 
   return;
 }
 export function useCopyHelper() {
-  const handelCopy = (title: string, message: string) => {
+  const handelCopy = async (title: string, message: string) => {
     try {
-      //need replace web copy
-      Clipboard.write({
-        string: title
-      })
+      if (!navigator.clipboard?.writeText) {
+        throw new Error('当前浏览器不支持剪贴板 API，请使用 HTTPS 或 localhost 访问')
+      }
+      await navigator.clipboard.writeText(title)
       toast.success(message, { position: "top-center" })
     } catch (error) {
       const message = `无法复制到剪切板中 ${error instanceof Error ? ':' + error.message : ''}`

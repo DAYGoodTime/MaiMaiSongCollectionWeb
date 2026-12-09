@@ -1,4 +1,3 @@
-import { Capacitor } from "@capacitor/core";
 export interface ApiClientConfig {
     baseUrl: string;
     defaultHeaders?: Record<string, string>;

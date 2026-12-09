@@ -216,12 +216,12 @@ const handleOpenHelp = () => {
 
         <!-- NFC 扫卡辅助选项 (针对 UsagiCard) -->
         <div
-          v-if="props.showNfc || props.sourceKey === 'usagi'"
+          v-if="props.showNfc && props.sourceKey === 'usagi'"
           class="flex items-center justify-between p-2.5 rounded-lg bg-[#F8FAFC] dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 gap-2">
           <div class="flex items-center gap-2">
             <Smartphone class="w-4 h-4 text-[#2563EB] shrink-0" />
             <span class="text-[11px] text-[#64748B] dark:text-slate-400 leading-tight">
-              支持通过设备 NFC 贴卡自动读取卡片 UUID
+              通过浏览器 Web NFC 贴卡读取卡片 UUID
             </span>
           </div>
           <button
